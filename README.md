@@ -1,5 +1,7 @@
 # Iceborn Buff Tracker
 
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/imkyril)
+
 A local timer panel for **Monster Hunter World: Iceborne**. See how long Might Seed will last and when Rocksteady Mantle and Temporal Mantle will be ready to use again.
 
 ![Rocksteady Mantle recharging while Temporal Mantle and Might Seed are active. HUD preview with sample data.](assets/readme/hud-detail.png)
@@ -38,7 +40,7 @@ The panel appears automatically. With the game closed, edit the `[timers]` secti
 
 ## Reading the timers
 
-In the Spanish screenshots, Semilla de poder is Might Seed. Manto de firmeza is Rocksteady Mantle. Manto temporal is Temporal Mantle. Recarga marks a mantle on cooldown.
+The sample shows 3:00 left on Might Seed and 2:00 on Temporal Mantle. Rocksteady Mantle shows Cooldown 1:58, the time until it can be equipped again.
 
 ## Language
 
