@@ -2,11 +2,11 @@
 
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/imkyril)
 
-A local timer panel for **Monster Hunter World: Iceborne**. See how long Might Seed will last and when Rocksteady Mantle and Temporal Mantle will be ready to use again.
+Follow the local hunter?s equipped tools, consumables, Hunting Horn songs, Coral Orchestra and other timed effects. In Core dev.21, open Effects to adjust scale, Normal or Minimal layout, and placement.
 
 ![Rocksteady Mantle recharging while Temporal Mantle and Might Seed are active. HUD preview with sample data.](assets/readme/hud-detail.png)
 
-**0.1.0-dev.1 — DX11 beta.** Each Iceborn Buff Tracker ZIP includes [Iceborn Suite Core](https://github.com/EnzoAlzueta/IcebornSuiteCore) dev.19 and can be installed on its own. [GitHub releases](https://github.com/EnzoAlzueta/IcebornBuffTracker/releases).
+**0.1.0-dev.2 — DX11 beta.** Each Iceborn Buff Tracker ZIP includes [Iceborn Suite Core](https://github.com/EnzoAlzueta/IcebornSuiteCore) dev.21 and can be installed on its own. [GitHub releases](https://github.com/EnzoAlzueta/IcebornBuffTracker/releases).
 
 [Install](#install) · [Controls](#default-controls) · [Language](#language) · [Validation](#validation) · [Build](#build-and-contribute)
 
@@ -14,7 +14,7 @@ A local timer panel for **Monster Hunter World: Iceborne**. See how long Might S
 
 - Read whole-second countdowns in minutes and seconds.
 - Distinguish an active mantle from one that is recharging.
-- See up to three supported timers for your local hunter in active quests and the Guiding Lands.
+- Track equipped tools, consumables, songs, Palico effects and timed skills in active quests and the Guiding Lands.
 
 ## Install
 
@@ -22,21 +22,16 @@ Close the game. From Steam, choose **Manage → Browse local files**. Extract on
 
 | Your setup | ZIP to use |
 |---|---|
-| Clean game folder with no root loader | **Clean Install** includes the suite bootstrap. |
-| Stracker already loads plugins, or the suite bootstrap works | **Existing Loader** installs the files under `nativePC`. |
-| Adding a second tracker to this release | **Existing Loader** uses the same shared Core files. |
+| Clean game folder with no root loader | Copy nativePC and the root xinput9_1_0.dll from the ZIP. |
+| Stracker already loads plugins, or the suite bootstrap works | Copy only nativePC from the ZIP. |
+| Adding a second tracker to this release | Copy only nativePC. The shared Core files match across this release. |
 
 Keep any existing root loader, settings and hunt files. The standalone Damage Meter bootstrap loads only the meter. Running both mods requires a loader that also loads the suite adapter from `nativePC/plugins`. Keep newer shared files when adding an older package.
 
 ## Default controls
 
-The panel appears automatically. With the game closed, edit the `[timers]` section of `nativePC/IcebornSuite/user/core.ini`, then restart.
+Open the shared Settings menu (F6 by default) and select Effects. Set Scale from 40% to 175%, position the panel with Horizontal/Vertical or Move HUD (M), and click Layout or press Enter to switch between Normal and Minimal. The selected settings are saved automatically.
 
-| Setting | Action |
-|---|---|
-| Visible | Show or hide the timer panel. |
-| HorizontalPercent / TopPercent | Position the panel. |
-| ScalePercent | Change its size. |
 
 ## Reading the timers
 
@@ -50,19 +45,19 @@ The HUD follows the game language selected in Steam. Supported languages are Eng
 
 Monster Hunter: World / Iceborne on Windows x64, supported Steam executable build 421810 and DirectX 11.
 
-This version displays its own timer panel. Native buff-icon bars are still experimental. Additional consumables, other hunters’ effects and other mantles are outside this version’s coverage.
+This version displays its own timer panel. The expanded local-hunter roster has offline fixture coverage. Native icon attachment remains pending.
 
 ## Validation
 
 The player confirmed the Might Seed countdown in a build 421810 solo hunt with Core dev.18. DX11 checks covered both timer-only and combined HP/timer panels.
 
-Isolated DX11 rendering tests with Core dev.19 covered all 13 interface languages and the Latin American Spanish variant.
+Isolated DX11 rendering tests covered all 13 interface languages and the Latin American Spanish variant.
 
 ## Troubleshooting and removal
 
 Check `nativePC/IcebornSuite/user/core-dev5.log` for the supported build and loaded modules. Preserve `core.ini` and the Damage Meter settings, history and hunt archive.
 
-To remove this version, close the game and remove `nativePC/IcebornSuite/modules/buff-tracker/0.1.0-dev.1/module.dll`. If older versions are installed, remove those module DLLs too to stop fallback. Keep Core for the other trackers.
+To remove this version, close the game and remove `nativePC/IcebornSuite/modules/buff-tracker/0.1.0-dev.2/module.dll`. If older versions are installed, remove those module DLLs too to stop fallback. Keep Core for the other trackers.
 
 To disable loading temporarily, set `buff-tracker=0` under `[modules]` in `core.ini` and restart. Set it back to 1 to re-enable.
 

@@ -66,7 +66,7 @@ int main() {
     }};
     std::array<IcebornHudBar,ICEBORN_MAX_HUD_TIMERS> bars{};
     assert(hud->layout(rows.data(),icons.data(),4,1,bars.data(),4)==3);
-    assert(bars[0].left==55.0f && bars[0].top==91.0f && bars[0].fill==10.0f);
+    assert(bars[0].left==55.0f && bars[0].top==67.0f && bars[0].fill==10.0f);
     assert(bars[1].top==27.0f && bars[1].fill==1.0f && bars[1].expiring);
     assert(bars[2].top==24.0f && bars[2].fill==10.0f && !bars[2].expiring);
 
@@ -83,6 +83,77 @@ int main() {
     put(memory,effects+0x6a0,Attack{0,10});
     assert(hud->sample(&frame,rows.data(),4)==3 && rows[2].effect==ICEBORN_DEMON_POWDER);
     assert(legacy->sample(&frame,legacyRows.data(),3)==2);
+    const auto* expanded=IcebornQueryHudTimerModule(ICEBORN_EXTENDED_HUD_ABI);
+    std::array<IcebornHudTimer,ICEBORN_EXTENDED_HUD_CAPACITY> all{};
+    put(memory,effects+0x6c4,0.f);
+    for(int id=0;id<static_cast<int>(toolCount);++id) {
+        put(memory,weapon+0x34,std::array<int32_t,2>{id,id});
+        active.fill(0);cooldown.fill(0);
+        active[id]=42;active[id+toolCount]=60;
+        cooldown[id]=120;cooldown[id+toolCount]=120;
+        put(memory,equipment+0xa8c,active);put(memory,equipment+0x99c,cooldown);
+        const uint32_t expected=id==1?ICEBORN_TEMPORAL:id==3?ICEBORN_ROCKSTEADY:ICEBORN_TOOL_FIRST+id;
+        assert(expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY)==1);
+        assert(all[0].effect==expected && all[0].remaining==42 && all[0].duration==60);
+        active[id]=0;put(memory,equipment+0xa8c,active);
+        assert(expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY)==1 && all[0].state==ICEBORN_TIMER_RECHARGING);
+        cooldown[id]=0;put(memory,equipment+0x99c,cooldown);
+        assert(!expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY));
+    }
+    put(memory,weapon+0x34,std::array<int32_t,2>{-1,20});
+    put(memory,effects+0x6a0,Attack{20,25});
+    put(memory,effects+0x6b0,std::array<uint32_t,4>{0x42000000,20,0,1}); // 32.0 seconds.
+    for(unsigned offset:{0x690,0x698,0x6c8,0x6ec,0x6f0})put(memory,effects+offset,35.5f);
+    assert(expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY)==7);
+    constexpr uint32_t itemIds[]{ICEBORN_MIGHT_PILL,ICEBORN_ADAMANT_PILL,ICEBORN_DASH_JUICE,
+        ICEBORN_ASTERA_JERKY,ICEBORN_HARDSHELL_POWDER,ICEBORN_COOL_DRINK,ICEBORN_HOT_DRINK};
+    for(size_t i=0;i<std::size(itemIds);++i)assert(all[i].effect==itemIds[i]);
+    assert(all[0].duration==20 && all[2].duration==0); // First Dash Juice reading was mid-effect.
+    put(memory,effects+0x690,0.f);
+    assert(expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY)==6);
+    put(memory,effects+0x690,239.9f);
+    assert(expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY)==7 && all[2].duration==240);
+    put(memory,effects+0x690,160.f);
+    expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY);
+    assert(all[2].remaining==160 && all[2].duration==240);
+    put(memory,effects+0x690,359.9f); // Refresh with an extended duration.
+    expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY);
+    assert(all[2].duration==360);
+    ++frame.generation;
+    expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY);
+    assert(all[2].duration==0);
+    put(memory,effects+0x6b0,std::array<uint32_t,4>{0x42000000,20,0,0});
+    assert(expanded->sample(&frame,all.data(),2)==2 && all[1].effect==ICEBORN_ADAMANT_SEED);
+    assert(!legacy->sample(&frame,legacyRows.data(),3));
+    PlayerStatus playerStatus{};
+    std::array<float,75> melodies{};
+    std::array<float,2> gearStatus{};
+    constexpr uint64_t gear=0x31000000;
+    put(memory,actor+0x12608,gear);
+    put(memory,effects+0x38,melodies);put(memory,effects+firstStatus,playerStatus);
+    put(memory,gear+0xfc4,gearStatus);
+    assert(!expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY));
+    // Distinct values identify swapped offsets, skipped slots and incorrect source groups.
+    for(size_t i=0;i<melodies.size();++i)melodies[i]=float(i+1);
+    for(size_t i=0;i<playerStatus.size();++i)playerStatus[i]=float(i+101);
+    gearStatus={211.f,212.f};
+    put(memory,effects+0x38,melodies);put(memory,effects+firstStatus,playerStatus);put(memory,gear+0xfc4,gearStatus);
+    const auto total=expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY);
+    assert(total==ICEBORN_STATUS_COUNT+6); // Five unshared item fields and powder.
+    for(unsigned i=0;i<ICEBORN_STATUS_COUNT;++i) {
+        const auto& row=all[6+i];
+        assert(row.effect==ICEBORN_STATUS_FIRST+i && row.duration==row.remaining);
+    }
+    assert(all[6].remaining==1 && all[6+46].remaining==58); // Self-improvement and first Palico field.
+    assert(all[6+63].remaining==102); // Wiggly Litchi at +0x694.
+    assert(all[total-2].remaining==211 && all[total-1].remaining==212);
+    assert(expanded->sample(&frame,all.data(),4)==4);
+    playerStatus.fill(0.f);melodies.fill(0.f);gearStatus.fill(0.f);
+    melodies[(0x6c-0x38)/4]=90; // Unidentified slot.
+    playerStatus[(0x788-firstStatus)/4]=100; // Frostcraft gauge.
+    put(memory,effects+0x38,melodies);put(memory,effects+firstStatus,playerStatus);put(memory,gear+0xfc4,gearStatus);
+    assert(!expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY));
     frame.state=3;
     assert(hud->sample(&frame,rows.data(),4)==0);
+    assert(!expanded->sample(&frame,all.data(),ICEBORN_EXTENDED_HUD_CAPACITY));
 }

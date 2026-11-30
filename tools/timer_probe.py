@@ -35,6 +35,8 @@ INVENTORY_FIELDS = {
     "demon_powder": 0x6C4, "hardshell_powder": 0x6C8,
     "attack_ammo_or_drug": 0x6CC, "defense_ammo_or_drug": 0x6D0,
     "cool_drink": 0x6EC, "hot_drink": 0x6F0, "health_regeneration": 0x6F8,
+    "cold_resistance": 0x6FC, "snowman_head": 0x708, "powercone": 0x718,
+    "ice_resistance": 0x71C, "cool_cat": 0x7C8,
     "element_acceleration": 0x730, "latent_power": 0x738, "adrenaline": 0x754,
     "fortify": 0x764, "protective_polish": 0x76C, "affinity_sliding": 0x770,
     "frostcraft": 0x788, "offensive_guard": 0x79C, "coalescence": 0x7A0,
@@ -253,8 +255,10 @@ def main():
                 start = time.monotonic()
                 end = start + args.seconds
                 while (now := time.monotonic()) < end and memory.alive():
+                    captured_at = time.time_ns() // 1_000_000
                     reading = sample(memory.copy, memory.base, args.inventory)
-                    log.write(json.dumps({"elapsed_ms": round((now - start) * 1000), "reading": reading},
+                    log.write(json.dumps({"elapsed_ms": round((now - start) * 1000),
+                                          "utc_ms": captured_at, "reading": reading},
                                          allow_nan=False) + "\n")
                     time.sleep(max(0, min(end, now + PERIOD) - time.monotonic()))
     except KeyboardInterrupt:

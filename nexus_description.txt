@@ -1,0 +1,54 @@
+[center][size=6][b]ICEBORN BUFF TRACKER[/b][/size]
+Consumables • Mantles and boosters • Timed effects
+[b]0.1.0-dev.2 — DX11 beta[/b]
+
+[size=4][b]Know when to reapply or re-equip[/b][/size]
+Track mantle and booster duration and recharge, consumables, Hunting Horn songs, Palico effects and timed skills. Choose a normal or minimal layout.
+
+[b]Support Development[/b]
+If this mod helps you on your hunts, you can buy me a coffee on Ko-fi. Your support helps me keep building and maintaining Iceborn Suite.
+[url=https://ko-fi.com/imkyril]Buy me a coffee on Ko-fi[/url]
+[i]Thank you for your support![/i]
+
+[b]Features[/b]
+Read whole-second countdowns in minutes and seconds.
+Distinguish an active mantle from one that is recharging.
+Track supported local effects in active quests and the Guiding Lands, including all 20 specialized tool types.
+
+[size=4][b]Download[/b][/size]
+One standard ZIP for new installations and updates. Includes this tracker and Iceborn Suite Core dev.21.
+
+[size=4][b]Installation[/b][/size]
+Close the game and open the folder containing MonsterHunterWorld.exe (Steam → Manage → Browse local files).
+For a clean installation with no root loader, copy nativePC and xinput9_1_0.dll from the ZIP into the game folder.
+If Stracker already loads nativePC/plugins or another Iceborn Suite tracker is working, copy only nativePC and merge the folders. Keep your current root loader, settings and hunt files.
+If the standalone Damage Meter is your only loader, its bootstrap loads only the meter. To use both mods, keep its root DLL and use a compatible setup that loads both plugins.
+
+[size=4][b]Controls[/b][/size]
+Open the shared Settings menu (F6 by default) and select Effects. Set Scale from 40% to 175%, position the panel with Horizontal/Vertical or Move HUD (M), and click Layout or press Enter to switch between Normal and Minimal. The selected settings are saved automatically.
+
+[size=4][b]Reading the timers[/b][/size]
+The sample shows 3:00 left on Might Seed and 2:00 on Temporal Mantle. Rocksteady Mantle shows Cooldown 1:58, the time until it can be equipped again.
+
+[size=4][b]Language[/b][/size]
+The HUD follows the game language selected in Steam. Supported languages are English, Spanish, Portuguese, French, German, Italian, Japanese, Korean, Simplified Chinese, Traditional Chinese, Russian, Polish and Arabic. Latin American Spanish uses Spanish menus and its own game text. Might Seed, Rocksteady Mantle and Temporal Mantle use the game's item names. To override detection, set Language under [ui] in nativePC/IcebornSuite/user/core.ini (for example, Language=es-419). Restart after editing the file.
+
+[size=4][b]Requirements and known limits[/b][/size]
+[b]Monster Hunter: World / Iceborne on Windows x64, supported Steam executable build 421810 and DirectX 11.[/b]
+The thin bars appear within the Minimal panel. Placement over the original game icons is pending. Temporal Mantle, Rocksteady Mantle, Might Seed and Demon Powder have gameplay timer evidence. The expanded roster was tested offline. The tracker follows the local hunter.
+
+[size=4][b]0.1.0-dev.2 validation[/b][/size]
+The player confirmed the Might Seed countdown in a build 421810 solo hunt with Core dev.18. DX11 checks covered both timer-only and combined HP/timer panels.
+Core dev.21 passed isolated DX11 settings, rendering and localization checks.
+
+[size=4][b]Troubleshooting and removal[/b][/size]
+Check nativePC/IcebornSuite/user/core-dev5.log for the supported build and loaded modules. Preserve core.ini and the Damage Meter settings, history and hunt archive.
+To remove this version, close the game and remove nativePC/IcebornSuite/modules/buff-tracker/0.1.0-dev.2/module.dll. If older versions are installed, remove those module DLLs too to stop fallback. Keep Core for the other trackers.
+To disable loading temporarily, set buff-tracker=0 under [modules] in core.ini and restart. Set it back to 1 to re-enable.
+
+[size=4][b]Credits[/b][/size]
+Iceborn Suite by Enzo. The shared runtime includes code from Iceborn Damage Meter (MIT) and MinHook (BSD 2-Clause). The package includes the third-party notices. CAPCOM owns the localized game text and the arena artwork in the gallery.
+
+[i]UI preview / sample data. The gallery shows the suite’s HUD rendered with sample values. The cover uses a background captured in-game.[/i]
+
+[url=https://github.com/EnzoAlzueta/IcebornBuffTracker]Source code[/url]  •  [url=https://github.com/EnzoAlzueta/IcebornBuffTracker/releases]GitHub releases[/url][/center]
