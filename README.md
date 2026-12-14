@@ -2,11 +2,11 @@
 
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/imkyril)
 
-Follow the local hunter?s equipped tools, consumables, Hunting Horn songs, Coral Orchestra and other timed effects. In Core dev.21, open Effects to adjust scale, Normal or Minimal layout, and placement.
+Follow the local hunter?s equipped tools, consumables, Hunting Horn songs, Coral Orchestra and other timed effects. In Core dev.21 and later, open Effects to adjust scale, Normal or Minimal layout, and placement.
 
 ![Rocksteady Mantle recharging while Temporal Mantle and Might Seed are active. HUD preview with sample data.](assets/readme/hud-detail.png)
 
-**0.1.0-dev.2 — DX11 beta.** Each Iceborn Buff Tracker ZIP includes [Iceborn Suite Core](https://github.com/EnzoAlzueta/IcebornSuiteCore) dev.21 and can be installed on its own. [GitHub releases](https://github.com/EnzoAlzueta/IcebornBuffTracker/releases).
+**0.1.0-dev.2 — DX11/DX12 beta.** Each Iceborn Buff Tracker ZIP includes [Iceborn Suite Core](https://github.com/EnzoAlzueta/IcebornSuiteCore) dev.22 and can be installed on its own. [GitHub releases](https://github.com/EnzoAlzueta/IcebornBuffTracker/releases).
 
 [Install](#install) · [Controls](#default-controls) · [Language](#language) · [Validation](#validation) · [Build](#build-and-contribute)
 
@@ -43,7 +43,7 @@ The HUD follows the game language selected in Steam. Supported languages are Eng
 
 ## Requirements and limits
 
-Monster Hunter: World / Iceborne on Windows x64, supported Steam executable build 421810 and DirectX 11.
+Monster Hunter: World / Iceborne on Windows x64, supported Steam executable build 421810, DirectX 11 or DirectX 12 (DirectX 12 requires Core dev.22 or later).
 
 This version displays its own timer panel. The expanded local-hunter roster has offline fixture coverage. Native icon attachment remains pending.
 
