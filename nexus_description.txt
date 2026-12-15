@@ -1,6 +1,6 @@
 [center][size=6][b]ICEBORN BUFF TRACKER[/b][/size]
 Consumables • Mantles and boosters • Timed effects
-[b]0.1.0-dev.2 — DX11/DX12 beta[/b]
+[b]0.1.0-dev.2. DX11/DX12 beta[/b]
 
 [size=4][b]Know when to reapply or re-equip[/b][/size]
 Track mantle and booster duration and recharge, consumables, Hunting Horn songs, Palico effects and timed skills. Choose a normal or minimal layout.
@@ -16,7 +16,7 @@ Distinguish an active mantle from one that is recharging.
 Track supported local effects in active quests and the Guiding Lands, including all 20 specialized tool types.
 
 [size=4][b]Download[/b][/size]
-One standard ZIP for new installations and updates. Includes this tracker and Iceborn Suite Core dev.22.
+One standard ZIP for new installations and updates. Includes this tracker and Iceborn Suite Core dev.24.
 
 [size=4][b]Installation[/b][/size]
 Close the game and open the folder containing MonsterHunterWorld.exe (Steam → Manage → Browse local files).
@@ -41,6 +41,9 @@ The thin bars appear within the Minimal panel. Placement over the original game 
 The player confirmed the Might Seed countdown in a build 421810 solo hunt with Core dev.18. DX11 checks covered both timer-only and combined HP/timer panels.
 Core dev.21 passed isolated DX11 settings, rendering and localization checks.
 Core dev.22 adds DirectX 12 support: the player confirmed the HUD in DX12 and DX11 in the game, and isolated DX12 rendering tests passed in both load orders with the Damage Meter.
+Since the r2 package, the root xinput9_1_0.dll also starts Iceborne Damage Meter when it is installed, so both run without a general plugin loader. Isolated loader tests passed with each mod's root DLL.
+Core dev.23 adds the optional Clock module and its Settings tab, and the adapter now loads the newest installed Core runtime automatically. Isolated DX11 and DX12 rendering tests (both attachment orders) and package loader tests passed, and the player confirmed the clock alongside the other trackers in the real game.
+Core dev.24 loads each module from its newest installed version folder, so module updates and new panel modules no longer need a new Core. The player confirmed the HUD in DX11 and DX12 in the real game; module discovery tests with real module DLLs passed.
 
 [size=4][b]Troubleshooting and removal[/b][/size]
 Check nativePC/IcebornSuite/user/core-dev5.log for the supported build and loaded modules. Preserve core.ini and the Damage Meter settings, history and hunt archive.
@@ -48,8 +51,8 @@ To remove this version, close the game and remove nativePC/IcebornSuite/modules/
 To disable loading temporarily, set buff-tracker=0 under [modules] in core.ini and restart. Set it back to 1 to re-enable.
 
 [size=4][b]Credits[/b][/size]
-Iceborn Suite by Enzo. The shared runtime includes code from Iceborn Damage Meter (MIT) and MinHook (BSD 2-Clause). The package includes the third-party notices. CAPCOM owns the localized game text and the arena artwork in the gallery.
+Iceborn Suite by Enzo. The shared runtime includes code from Iceborn Damage Meter (MIT) and MinHook (BSD 2-Clause). The package includes the third-party notices. CAPCOM owns the localized game text used in the HUD.
 
-[i]UI preview / sample data. The gallery shows the suite’s HUD rendered with sample values. The cover uses a background captured in-game.[/i]
+[i]UI preview / sample data. The gallery shows the suite’s HUD rendered with sample values.[/i]
 
 [url=https://github.com/EnzoAlzueta/IcebornBuffTracker]Source code[/url]  •  [url=https://github.com/EnzoAlzueta/IcebornBuffTracker/releases]GitHub releases[/url][/center]

@@ -6,7 +6,7 @@ Follow the local hunter?s equipped tools, consumables, Hunting Horn songs, Coral
 
 ![Rocksteady Mantle recharging while Temporal Mantle and Might Seed are active. HUD preview with sample data.](assets/readme/hud-detail.png)
 
-**0.1.0-dev.2 — DX11/DX12 beta.** Each Iceborn Buff Tracker ZIP includes [Iceborn Suite Core](https://github.com/EnzoAlzueta/IcebornSuiteCore) dev.22 and can be installed on its own. [GitHub releases](https://github.com/EnzoAlzueta/IcebornBuffTracker/releases).
+**0.1.0-dev.2 — DX11/DX12 beta.** Each Iceborn Buff Tracker ZIP includes [Iceborn Suite Core](https://github.com/EnzoAlzueta/IcebornSuiteCore) dev.24 and can be installed on its own. [GitHub releases](https://github.com/EnzoAlzueta/IcebornBuffTracker/releases).
 
 [Install](#install) · [Controls](#default-controls) · [Language](#language) · [Validation](#validation) · [Build](#build-and-contribute)
 
